@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhasmyne Gavereal V. Espera | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&family=Italiana&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Roboto', serif;
+      /* Maroon, Burgundy, Red Wine gradient */
+      background: linear-gradient(135deg, #800000 0%, #7b112c 40%, #5a001a 70%, #a8324a 100%);
+      color: #fbeff2;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      box-shadow: 0 0 80px 10px #5a001a55 inset;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 24px #a8324a, 0 2px 8px #5a001a;
+    }
+    h2 {
+      font-size: 2.5rem;
+      color: #e6a6b6;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      text-shadow: 0 2px 24px #a8324a, 0 2px 8px #5a001a;
+    }
+    h2::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #e6a6b6 0%, #a8324a 100%);
+      display: block;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+      box-shadow: 0 2px 16px #a8324a99;
+    }
+    h3 {
+      color: #e6a6b6;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 8px #a8324a88;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(90, 0, 26, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 32px 0 #a8324a55;
+    }
+    nav h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 16px #a8324a;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fbeff2;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-family: 'Italiana', italic;
+      transition: 0.3s, box-shadow 0.3s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #fff;
+      background: linear-gradient(90deg, #e6a6b6 0%, #a8324a 100%);
+      box-shadow: 0 2px 16px #a8324a99;
+      text-shadow: 0 2px 8px #a8324a;
+    }
+
+    /* HERO */
+    header {
+      height: 100vh;
+      min-height: 600px;
+      background: linear-gradient(135deg, #800000 0%, #7b112c 60%, #5a001a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px 10px #a8324a77 inset;
+    }
+    header canvas {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    header .hero-crown {
+      font-size: 2.5rem;
+      color: #fff;
+      text-shadow: 0 0 16px #a8324a, 0 2px 8px #5a001a;
+      margin-bottom: 0.5rem;
+      z-index: 2;
+      animation: crownGlow 2s infinite alternate;
+      position: relative;
+    }
+    @keyframes crownGlow {
+      0% { text-shadow: 0 0 16px #a8324a, 0 2px 8px #5a001a; }
+      100% { text-shadow: 0 0 32px #e6a6b6, 0 2px 16px #a8324a; }
+    }
+    header .hero-spotlight {
+      position: absolute;
+      top: 0; left: 50%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle at 50% 0%, #fff2 0%, #a8324a00 80%);
+      transform: translateX(-50%);
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+    header img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+      margin-top: 120px;
+      box-shadow: 0 0 60px 10px #a8324abb, 0 0 0 8px #fff2;
+      transition: transform 0.5s ease, box-shadow 0.5s;
+      z-index: 1;
+      background: #fff2;
+    }
+    header img:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 0 80px 20px #e6a6b6cc, 0 0 0 12px #fff3;
+    }
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+      z-index: 1;
+      background: rgba(90,0,26,0.25);
+      border-radius: 12px;
+      padding: 0.5rem 1.5rem;
+      box-shadow: 0 2px 24px #a8324a44;
+      font-family: 'Italiana', serif;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 8%;
+      position: relative;
+      background: linear-gradient(120deg, #7b112c 0%, #a8324a 100%);
+      margin-bottom: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 8px 48px #a8324a55, 0 0 32px #e6a6b644 inset;
+      border: 1px solid #fff1;
+      transition: box-shadow 0.4s;
+    }
+    section:hover {
+      box-shadow: 0 16px 64px #e6a6b677, 0 2px 32px #a8324a55;
+    }
+
+    /* DECORATIVE ICONS FOR SECTIONS */
+    .section-deco {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      opacity: 0.13;
+      z-index: 0;
+      pointer-events: none;
+      font-size: 5rem;
+      filter: blur(0.5px) drop-shadow(0 0 12px #e6a6b6);
+      text-shadow: 0 0 24px #a8324a;
+    }
+    .section-deco.left {
+      left: 2rem;
+      right: auto;
+      top: 2.5rem;
+      font-size: 4rem;
+      transform: rotate(-15deg);
+    }
+    .section-deco.bottom {
+      top: auto;
+      bottom: 2rem;
+      left: 2rem;
+      right: auto;
+      font-size: 4.5rem;
+      transform: rotate(10deg);
+    }
+    .section-deco.heart {
+      font-size: 6rem;
+      top: 1rem;
+      right: 1rem;
+      color: #a8324a;
+      opacity: 0.10;
+      filter: blur(1px) drop-shadow(0 0 24px #a8324a);
+    }
+    .section-deco.music {
+      font-size: 4.5rem;
+      left: 1.5rem;
+      top: 3rem;
+      color: #e6a6b6;
+      opacity: 0.12;
+      filter: blur(1px) drop-shadow(0 0 24px #e6a6b6);
+    }
+
+    /* CARDS */
+    .card {
+      background: rgba(255,255,255,0.07);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px #a8324a33;
+      margin-bottom: 2rem;
+      transition: transform 0.4s, box-shadow 0.4s;
+      border: 1px solid #fff2;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Italiana', sans-serif;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 48px #e6a6b6cc, 0 2px 32px #a8324a55;
+      background: rgba(230,166,182,0.10);
+    }
+    ul {
+      list-style: none;
+    }
+    ul li {
+      margin-bottom: 0.8rem;
+      font-size: 1.08rem;
+      padding-left: 1.5rem;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+    ul li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: #e6a6b6;
+      text-shadow: 0 2px 8px #a8324abb;
+      font-size: 1.1em;
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(135deg, #7b112c, #a8324a 60%, #5a001a 100%);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.95rem;
+      color: #fff;
+      letter-spacing: 1px;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -4px 32px #a8324a55;
+      margin-top: 2rem;
+      font-family: 'Italiana', sans-serif;
+      text-shadow: 0 2px 8px #a8324a;
+    }
+
+    /* ANIMATIONS */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1s cubic-bezier(.5,1.5,.5,1);
+    }
+    [data-animate].active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      header h1 { font-size: 2.1rem; }
+      section { padding: 3rem 4%; }
+    }
+    @media (max-width: 600px) {
+      nav { flex-direction: column; gap: 0.5rem; }
+      header img { width: 140px; height: 140px; }
+      section { padding: 2rem 2%; }
+      h2 { font-size: 1.5rem; }
+    }
+
+    .nickname {
+      cursor: pointer;
+      font-weight: bold;
+      padding: 0 0.2em;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+      font-family: 'Italiana', serif;
+    }
+    .nickname:hover, .nickname.active {
+      background: linear-gradient(90deg, #da97a8 0%, #a8324a 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px #a8324a77;
+    }
+
+    /* INTERESTS & TRAITS SPLIT */
+    .skills-traits-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .skills-cloud, .traits-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      justify-content: center;
+      align-items: center;
+      min-height: 120px;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.03);
+      border-radius: 18px;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 12px #a8324a11;
+      flex: 1 1 320px;
+      max-width: 480px;
+    }
+    .skills-cloud::before {
+      content: "Interests";
+      position: absolute;
+      top: -2.2rem;
+      left: 1rem;
+      font-size: 1.1em;
+      color: #e6a6b6;
+      font-family: 'Playfair Display', serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px #a8324abb;
+    }
+    .traits-cloud::before {
+      content: "Traits";
+      position: absolute;
+      top: -2.2rem;
+      left: 1rem;
+      font-size: 1.1em;
+      color: #e6a6b6;
+      font-family: 'Playfair Display', serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px #a8324abb;
+    }
+    .skill-bubble, .trait-bubble {
+      display: inline-block;
+      padding: 0.7em 1.3em;
+      border-radius: 2em;
+      background: linear-gradient(120deg, #a8324a 0%, #5a001a 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.08em;
+      box-shadow: 0 2px 12px #a8324a44, 0 0 16px #a8324a44;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+      user-select: none;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+      animation-delay: calc(var(--hue) * 0.03s);
+      font-family: 'Italiana', sans-serif;
+      text-shadow: 0 2px 8px #a8324a88;
+    }
+    .skill-bubble:hover, .trait-bubble:hover {
+      transform: scale(1.15) rotate(-3deg);
+      background: linear-gradient(120deg, #fff 0%, #a8324a 100%);
+      color: #5a001a;
+      box-shadow: 0 4px 24px #a8324a88, 0 0 24px #e6a6b6;
+      z-index: 2;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    /* INTEREST ART */
+    .interest-art {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .vinyl-container, .bike-container, .book-container, .coffee-container, .wand-container {
+      filter: drop-shadow(0 2px 16px #a8324a88);
+    }
+    .vinyl-container {
+      position: relative;
+      width: 70px; height: 70px;
+      animation: spin 4s linear infinite;
+      cursor: pointer;
+    }
+    .vinyl {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 40%, #222 60%, #a8324a 100%);
+      border: 4px solid #e6a6b6;
+      position: relative;
+      box-shadow: 0 0 24px #a8324a88;
+    }
+    .vinyl .label {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 18px; height: 18px;
+      background: radial-gradient(circle, #e6a6b6 60%, #a8324a 100%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px #fff8;
+    }
+    .tonearm {
+      position: absolute;
+      width: 40px; height: 6px;
+      background: #fff;
+      border-radius: 3px;
+      top: 10px; left: 60px;
+      transform: rotate(30deg);
+      box-shadow: 0 2px 8px #a8324a44;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+    .bike-container {
+      width: 90px; height: 60px;
+      display: flex; align-items: flex-end;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .bike-container:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .bike {
+      width: 90px; height: 60px;
+    }
+    .bike .wheel {
+      fill: #fff;
+      stroke: #a8324a;
+      stroke-width: 4;
+      filter: drop-shadow(0 0 12px #e6a6b6aa);
+      transition: filter 0.3s;
+    }
+    .bike-container:hover .wheel {
+      filter: drop-shadow(0 0 24px #e6a6b6);
+    }
+    .bike .frame {
+      fill: #e6a6b6;
+      opacity: 0.8;
+    }
+    .bike .seat, .bike .handle, .bike .pedal {
+      fill: #a8324a;
+      opacity: 0.9;
+    }
+    .book-container {
+      width: 48px; height: 48px;
+      position: relative;
+      cursor: pointer;
+    }
+    .book {
+      width: 48px; height: 32px;
+      background: #fff;
+      border-radius: 6px 6px 12px 12px;
+      box-shadow: 0 2px 8px #a8324a44;
+      position: absolute; bottom: 0;
+      left: 0;
+      overflow: hidden;
+    }
+    .book .page {
+      width: 20px; height: 32px;
+      background: #e6a6b6;
+      border-radius: 4px 4px 10px 10px;
+      position: absolute; top: 0;
+      left: 4px;
+      animation: flip 2.5s infinite alternate;
+      opacity: 0.7;
+    }
+    .book .page:last-child {
+      left: 24px;
+      background: #fff;
+      animation-delay: 1.2s;
+    }
+    @keyframes flip {
+      0% { transform: rotateY(0deg);}
+      100% { transform: rotateY(30deg);}
+    }
+    .coffee-container {
+      width: 38px; height: 48px;
+      display: flex; align-items: flex-end;
+      position: relative;
+      cursor: pointer;
+    }
+    .cup {
+      width: 32px; height: 32px;
+      background: #fff;
+      border-radius: 0 0 16px 16px;
+      border: 3px solid #e6a6b6;
+      position: absolute; bottom: 0; left: 3px;
+      box-shadow: 0 2px 8px #a8324a44;
+    }
+    .cup::after {
+      content: "";
+      display: block;
+      width: 12px; height: 18px;
+      border: 3px solid #a8324a;
+      border-radius: 0 0 12px 12px;
+      position: absolute; right: -12px; top: 8px;
+      background: transparent;
+    }
+    .steam {
+      width: 4px; height: 18px;
+      background: linear-gradient(180deg, #e6a6b6 0%, transparent 100%);
+      border-radius: 2px;
+      position: absolute; left: 10px; top: -18px;
+      animation: steamUp 2s infinite alternate;
+      opacity: 0.7;
+    }
+    .steam:last-child {
+      left: 18px; animation-delay: 1s;
+    }
+    @keyframes steamUp {
+      0% { opacity: 0.7; transform: translateY(0);}
+      100% { opacity: 0.2; transform: translateY(-10px);}
+    }
+    .wand-container {
+      width: 48px; height: 48px;
+      position: relative;
+      cursor: pointer;
+    }
+    .wand {
+      width: 6px; height: 36px;
+      background: linear-gradient(180deg, #a8324a 0%, #e6a6b6 100%);
+      border-radius: 3px;
+      position: absolute; left: 21px; top: 8px;
+      box-shadow: 0 2px 8px #e6a6b688;
+      transform: rotate(-20deg);
+    }
+    .sparkle {
+      width: 12px; height: 12px;
+      background: radial-gradient(circle, #fff 60%, #e6a6b6 100%);
+      border-radius: 50%;
+      position: absolute; left: 10px; top: 0;
+      box-shadow: 0 0 24px #fff, 0 0 32px #e6a6b6;
+      animation: sparkle 1.5s infinite alternate;
+    }
+    @keyframes sparkle {
+      0% { opacity: 0.7; transform: scale(1);}
+      100% { opacity: 1; transform: scale(1.3);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2>she a diva she an icon</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#orgs">Organizations</a></li>
+      <li><a href="#skills">Interests</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <span class="hero-crown" title="Diva">&#x1F451;</span>
+    <div class="hero-spotlight"></div>
+    <canvas id="constellation"></canvas>
+    <img src="myphoto.jpg" alt="Profile Photo">
+    <h1>Jhasmyne Gavereal V. Espera</h1>
+    <p>
+      19 years old | Freshman BSIT 1G | Network & Cybersecurity | Single 💫<br>
+      <span style="font-size:1.1em; color:#ffb3b3;">
+        Nickname:
+        <span class="nickname" data-nick="Gab">Gab</span>,
+        <span class="nickname" data-nick="Myne">Myne</span>,
+        <span class="nickname" data-nick="MinMin">MinMin</span>, or
+        <span class="nickname" data-nick="Jhas">Jhas</span>
+      </span>
+    </p>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" data-animate>
+    <span class="section-deco left" title="Violin">&#127931;</span>
+    <span class="section-deco" title="Graduation">&#127891;</span>
+    <span class="section-deco heart" title="Love">&#10084;&#65039;</span>
+    <h2>About Me</h2>
+    <div class="card">
+      <ul>
+        <li>Born on December 30, 2005 <span title="Capricorn" style="color:#ffb3b3;font-size:1.2em;">&#9808;</span></li>
+        <li>Currently a freshman at the University of St. La Salle <span title="School" style="color:#ffb3b3;font-size:1.2em;">&#127979;</span></li>
+        <li>Bachelor of Science in Information Technology, specializing in Network & Cybersecurity <span title="Tech" style="color:#ffb3b3;font-size:1.2em;">&#128187;</span></li>
+        <li>Previously took BS Accountancy (2024-2025) <span title="Accountancy" style="color:#ffb3b3;font-size:1.2em;">&#128181;</span></li>
+        <li>Graduated Senior High School (ABM strand) in June 2024 with a GWA of 97 (Gold Awardee & Principal's Distinction) <span title="Award" style="color:#ffb3b3;font-size:1.2em;">&#127942;</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" data-animate>
+    <span class="section-deco" title="Trophy">&#127942;</span>
+    <span class="section-deco left" title="Star">&#11088;</span>
+    <span class="section-deco heart" style="top:6rem;right:6rem;" title="Proud">&#128293;</span>
+    <h2>Academic Achievements</h2>
+    <div class="card">
+      <h3>Grade 11 <span style="color:#ffb3b3;">&#127891;</span></h3>
+      <ul>
+        <li>GL 1st & 2nd Quarter <span title="Star" style="color:#ffb3b3;">&#11088;</span></li>
+        <li>With High Honors First Semester <span title="Medal" style="color:#ffb3b3;">&#129351;</span></li>
+        <li>PD 3rd & 4th Quarter <span title="Star" style="color:#ffb3b3;">&#11088;</span></li>
+        <li>With High Honors Second Semester <span title="Medal" style="color:#ffb3b3;">&#129351;</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Grade 12 <span style="color:#ffb3b3;">&#127891;</span></h3>
+      <ul>
+        <li>PD 1st Quarter <span title="Star" style="color:#ffb3b3;">&#11088;</span></li>
+        <li>GL 2nd Quarter <span title="Star" style="color:#ffb3b3;">&#11088;</span></li>
+        <li>With Highest Honors First Semester <span title="Medal" style="color:#ffb3b3;">&#129351;</span></li>
+        <li>PD 3rd & 4th Quarter <span title="Star" style="color:#ffb3b3;">&#11088;</span></li>
+        <li>With High Honors Second Semester <span title="Medal" style="color:#ffb3b3;">&#129351;</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ORGS -->
+  <section id="orgs" data-animate>
+    <span class="section-deco music" title="Music">&#127925;</span>
+    <span class="section-deco bottom" title="Team">&#128101;</span>
+    <span class="section-deco heart" style="top:2rem;left:50%;font-size:5rem;" title="Passion">&#10084;&#65039;</span>
+    <h2>Organizational Involvements</h2>
+    <div class="card">
+      <ul>
+        <li>Tulalay: Liceo Music Club – Executive Treasurer (2022-2024) <span title="Music" style="color:#ffb3b3;">&#127925;</span></li>
+        <li>House of Paris – BNF Undersecretary (2023-2024) <span title="Paris" style="color:#ffb3b3;">&#127467;&#127479;</span></li>
+        <li>Dagway Filipino Club – Member (2023-2024) <span title="Philippines" style="color:#ffb3b3;">&#127477;&#127469;</span></li>
+        <li>LEAD – Member (2023-2024) <span title="Leadership" style="color:#ffb3b3;">&#128081;</span></li>
+        <li>Prefect Volunteer (2023-2024) <span title="Volunteer" style="color:#ffb3b3;">&#128104;&#8205;&#128187;</span></li>
+        <li>University Student Government – Lasallian Ambassador (2025) <span title="Ambassador" style="color:#ffb3b3;">&#127758;</span></li>
+        <li>Samahang Lasalyano – Active Member (2025) <span title="Community" style="color:#ffb3b3;">&#128101;</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTERESTS & TRAITS -->
+  <section id="skills" data-animate>
+    <span class="section-deco heart" style="top:1rem;right:1rem;font-size:6rem;" title="Interests">&#10084;&#65039;</span>
+    <span class="section-deco music" style="left:1.5rem;top:3rem;" title="Music">&#127925;</span>
+    <h2>Interests & Traits</h2>
+    <div class="skills-traits-flex">
+      <div class="skills-cloud">
+        <span class="skill-bubble" style="--hue:350;">Violin</span>
+        <span class="skill-bubble" style="--hue:355;">Piano</span>
+        <span class="skill-bubble" style="--hue:360;">Guitar</span>
+        <span class="skill-bubble" style="--hue:5;">Ukulele</span>
+        <span class="skill-bubble" style="--hue:10;">Singing</span>
+        <span class="skill-bubble" style="--hue:15;">Swimming</span>
+        <span class="skill-bubble" style="--hue:20;">Biking</span>
+        <span class="skill-bubble" style="--hue:25;">Running</span>
+        <span class="skill-bubble" style="--hue:30;">Poetry</span>
+        <span class="skill-bubble" style="--hue:35;">Acting</span>
+        <span class="skill-bubble" style="--hue:40;">Musical Drama</span>
+        <span class="skill-bubble" style="--hue:45;">Reading</span>
+        <span class="skill-bubble" style="--hue:50;">Parties</span>
+        <span class="skill-bubble" style="--hue:55;">Coffee Dates</span>
+        <span class="skill-bubble" style="--hue:60;">Nature Trips</span>
+        <span class="skill-bubble" style="--hue:65;">Marvel</span>
+        <span class="skill-bubble" style="--hue:70;">Dystopian Films</span>
+        <span class="skill-bubble" style="--hue:75;">Anime</span>
+        <span class="skill-bubble" style="--hue:80;">Harry Potter</span>
+      </div>
+      <div class="traits-cloud">
+        <span class="trait-bubble" style="--hue:350;">Leadership</span>
+        <span class="trait-bubble" style="--hue:355;">Multitasking</span>
+        <span class="trait-bubble" style="--hue:360;">Communication</span>
+        <span class="trait-bubble" style="--hue:5;">Logical Thinking</span>
+        <span class="trait-bubble" style="--hue:10;">Ethical Decision-making</span>
+        <span class="trait-bubble" style="--hue:15;">Outgoing</span>
+        <span class="trait-bubble" style="--hue:20;">Private</span>
+        <span class="trait-bubble" style="--hue:25;">Selective</span>
+        <span class="trait-bubble" style="--hue:30;">Adventurous</span>
+        <span class="trait-bubble" style="--hue:35;">Creative</span>
+      </div>
+    </div>
+    <div class="interest-art">
+      <!-- Vinyl Record -->
+      <div class="vinyl-container" title="Music Lover!">
+        <div class="vinyl">
+          <div class="label"></div>
+        </div>
+        <div class="tonearm"></div>
+      </div>
+      <!-- Bike -->
+      <div class="bike-container" title="Cycling Enthusiast!">
+        <svg class="bike" viewBox="0 0 120 60">
+          <circle class="wheel" cx="30" cy="45" r="15"/>
+          <circle class="wheel" cx="90" cy="45" r="15"/>
+          <rect class="frame" x="28" y="30" width="64" height="4" rx="2" transform="rotate(-10 60 32)"/>
+          <rect class="seat" x="55" y="18" width="18" height="4" rx="2"/>
+          <rect class="handle" x="85" y="18" width="18" height="4" rx="2"/>
+          <rect class="pedal" x="58" y="42" width="8" height="4" rx="2"/>
+        </svg>
+      </div>
+      <!-- Book (for reading/poetry) -->
+      <div class="book-container" title="Bookworm!">
+        <div class="book">
+          <div class="page"></div>
+          <div class="page"></div>
+        </div>
+      </div>
+      <!-- Coffee Cup -->
+      <div class="coffee-container" title="Coffee Dates!">
+        <div class="cup">
+          <div class="steam"></div>
+          <div class="steam"></div>
+        </div>
+      </div>
+      <!-- Magic Wand (for Harry Potter) -->
+      <div class="wand-container" title="Potterhead!">
+        <div class="wand"></div>
+        <div class="sparkle"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Jhasmyne Gavereal V. Espera | Portfolio Website
+  </footer>
+
+  <script>
+    // SCROLL ANIMATIONS
+    const elements = document.querySelectorAll("[data-animate]");
+    const animateOnScroll = () => {
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if (rect < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    };
+    window.addEventListener("scroll", animateOnScroll);
+    window.addEventListener("load", animateOnScroll);
+
+    // Smooth scroll and active nav
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('nav ul li a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // CONSTELLATION ANIMATION
+    const canvas = document.getElementById('constellation');
+    const ctx = canvas.getContext('2d');
+    let w, h, stars, starCount = 80, maxDist = 160;
+
+    function resize() {
+      w = canvas.width = header.offsetWidth;
+      h = canvas.height = header.offsetHeight;
+    }
+    function randomStar() {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 1.5 + 0.5
+      };
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      // Draw stars
+      for (let i = 0; i < stars.length; i++) {
+        let s = stars[i];
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 2 * Math.PI);
+        ctx.fillStyle = "#fff";
+        ctx.shadowColor = "#ffb3b3";
+        ctx.shadowBlur = 12;
+        ctx.fill();
+      }
+      // Draw lines
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          let a = stars[i], b = stars[j];
+          let dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(255,179,179,${1 - dist / maxDist})`;
+            ctx.lineWidth = 0.7;
+            ctx.shadowColor = "#ff0000";
+            ctx.shadowBlur = 8;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+        }
+      }
+    }
+    function update() {
+      for (let s of stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.x < 0 || s.x > w) s.vx *= -1;
+        if (s.y < 0 || s.y > h) s.vy *= -1;
+      }
+    }
+    function animate() {
+      update();
+      draw();
+      requestAnimationFrame(animate);
+    }
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < starCount; i++) stars.push(randomStar());
+    }
+    window.addEventListener('resize', () => {
+      resize();
+      initStars();
+    });
+    const header = document.querySelector('header');
+    resize();
+    initStars();
+    animate();
+
+    // Nickname highlight interaction
+    document.querySelectorAll('.nickname').forEach(nick => {
+      nick.addEventListener('mouseenter', function() {
+        document.querySelectorAll('.nickname').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+      });
+      nick.addEventListener('mouseleave', function() {
+        this.classList.remove('active');
+      });
+    });
+
+    // Skills/traits bubble random movement
+    function randomizeBubble(bubble) {
+      const x = (Math.random() - 0.5) * 30;
+      const y = (Math.random() - 0.5) * 30;
+      bubble.style.transform = `translate(${x}px, ${y}px) scale(1)`;
+      setTimeout(() => {
+        bubble.style.transform = '';
+      }, 1200);
+    }
+    document.querySelectorAll('.skill-bubble, .trait-bubble').forEach(bubble => {
+      bubble.addEventListener('mouseover', () => randomizeBubble(bubble));
+    });
+
+    // Vinyl record: play/pause spin on click
+    const vinyl = document.querySelector('.vinyl-container');
+    let spinning = true;
+    if (vinyl) {
+      vinyl.addEventListener('click', () => {
+        spinning = !spinning;
+        vinyl.style.animationPlayState = spinning ? 'running' : 'paused';
+      });
+    }
+
+    // Bike: animate wheels on hover
+    const bike = document.querySelector('.bike-container');
+    if (bike) {
+      bike.addEventListener('mouseenter', () => {
+        bike.querySelectorAll('.wheel').forEach(w => w.style.animation = 'wheelspin 1s linear infinite');
+      });
+      bike.addEventListener('mouseleave', () => {
+        bike.querySelectorAll('.wheel').forEach(w => w.style.animation = '');
+      });
+    }
+
+    // Book: flip pages on hover
+    const book = document.querySelector('.book-container');
+    if (book) {
+      book.addEventListener('mouseenter', () => {
+        book.querySelectorAll('.page').forEach(p => p.style.animationPlayState = 'running');
+      });
+      book.addEventListener('mouseleave', () => {
+        book.querySelectorAll('.page').forEach(p => p.style.animationPlayState = 'paused');
+      });
+      // Pause by default
+      book.querySelectorAll('.page').forEach(p => p.style.animationPlayState = 'paused');
+    }
+
+    // Coffee: animate steam on hover
+    const coffee = document.querySelector('.coffee-container');
+    if (coffee) {
+      coffee.addEventListener('mouseenter', () => {
+        coffee.querySelectorAll('.steam').forEach(s => s.style.animationPlayState = 'running');
+      });
+      coffee.addEventListener('mouseleave', () => {
+        coffee.querySelectorAll('.steam').forEach(s => s.style.animationPlayState = 'paused');
+      });
+      // Pause by default
+      coffee.querySelectorAll('.steam').forEach(s => s.style.animationPlayState = 'paused');
+    }
+
+    // Add wheelspin keyframes for bike
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+      @keyframes wheelspin {
+        0% { transform: rotate(0deg);}
+        100% { transform: rotate(360deg);}
+      }
+    `;
+    document.head.appendChild(styleSheet);
+  </script>
+</body>
+</html>
